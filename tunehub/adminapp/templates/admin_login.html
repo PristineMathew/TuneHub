@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login - TuneHub</title>
+    <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0/css/bootstrap.min.css">
+</head>
+<body class="d-flex vh-100 justify-content-center align-items-center" 
+      style="background:#000;">
+    
+<div class="card p-4 text-center shadow" style="width: 350px; background:#111; color:white;">
+    <h3 class="mb-3" style="font-weight:900;">Admin Login</h3>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" 
+               placeholder="Admin Username" 
+               class="form-control mb-3">
+
+        <input type="password" name="password" 
+               placeholder="Password" 
+               class="form-control mb-3">
+
+        <button class="btn btn-info w-100">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

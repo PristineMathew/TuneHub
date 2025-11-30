@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #000000, #209220);
+    }
+
+    .edit-card {
+        max-width: 550px;
+        margin: auto;
+        background: #111;
+        padding: 35px;
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .form-label {
+        font-weight: 900;
+        color: #19db0f;
+    }
+
+    .form-control {
+        background: #222;
+        border: 1px solid #19db0f;
+        color: white;
+        border-radius: 10px;
+    }
+
+    .form-control:focus {
+        background: #222;
+        color: #fff;
+        box-shadow: 0 0 10px #19db0f;
+        border-color: #19db0f;
+    }
+
+    .btn-save {
+        width: 100%;
+        background: #19db0f;
+        color: black;
+        font-weight: 900;
+        border-radius: 25px;
+    }
+
+    .btn-save:hover {
+        background: #19db0f;
+    }
+</style>
+
+
+<div class="container mt-5 p-4">
+    <a href="{% url 'profile_view' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back
+</a>
+    <div class="edit-card">
+
+        <h3 class="text-center mb-3" style="font-weight: 900;">Edit Profile</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Profile Picture -->
+            <label class="form-label">Profile Picture</label>
+            {{ form.profile_pic }}
+
+            <hr class="text-light">
+
+            <!-- Phone -->
+            <label class="form-label">Phone Number</label>
+            {{ form.phone }}
+
+            <hr class="text-light">
+
+            <!-- Bio -->
+            <label class="form-label">Bio</label>
+            {{ form.bio }}
+
+            <button type="submit" class="btn btn-save mt-4">Save Changes</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'adminapp/base.html' %}
+{% block content %}
+
+<h2>All Songs</h2>
+<a href="{% url 'dashboard_view' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back
+</a>
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Song</th>
+            <th>Artist</th>
+            <th>Category</th>
+            <th>Audio</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for song in songs %}
+        <tr>
+            <td>{{ song.title }}</td>
+            <td>{{ song.artist }}</td>
+            <td>{{ song.category }}</td>
+            <td>
+                <audio controls>
+                    <source src="{{ song.audio_file.url }}">
+                </audio>
+            </td>
+            <td>
+                <img src="{{ song.song_image.url }}" width="80">
+            </td>
+            <td>
+                <a href="{% url 'delete_song' song.id %}" class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

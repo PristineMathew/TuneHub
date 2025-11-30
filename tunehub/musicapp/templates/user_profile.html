@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #000000, #209220);
+    }
+
+    .profile-card {
+        max-width: 500px;
+        margin: auto;
+        background: #111;
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 250, 54, 0.2);
+    }
+
+    .profile-img {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid  #19db0f;
+    }
+
+    .btn-edit {
+        width: 100%;
+        background:  #19db0f;
+        color: black;
+        font-weight: 900;
+        border-radius: 25px;
+    }
+
+    .btn-edit:hover {
+        background: #00bfbf;
+    }
+
+</style>
+
+<div class="container mt-5 p-4">
+    <a href="{% url 'home_view' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back
+</a>
+    <div class="profile-card">
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <h3 class="text-center mb-3" style="font-weight: 900;">User Profile</h3>
+
+        <div class="text-center mb-3">
+            {% if profile.profile_pic %}
+            <img src="{{ profile.profile_pic.url }}" class="profile-img">
+            {% else %}
+            <img src="/media/defaults/user.png" class="profile-img">
+            {% endif %}
+        </div>
+
+        <h4 class="text-center" style="font-weight: 900;">{{ profile.user.username }}</h4>
+        <p class="text-center text-light" style="font-weight: 700;">{{ profile.user.email }}</p>
+
+        <hr style="border-color:#444;">
+
+        <p style="font-weight: 600;"><strong>Phone:</strong> {{ profile.phone }}</p>
+        <p style="font-weight: 600;"><strong>Bio:</strong> {{ profile.bio }}</p>
+
+        <a href="{% url 'edit_view' %}" class="btn btn-edit mt-3">Edit Profile</a>
+
+    </div>
+</div>
+
+{% endblock %}

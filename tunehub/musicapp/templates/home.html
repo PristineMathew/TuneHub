@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #000000, #209220);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+  }
+
+  h2 {
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .search-bar input {
+    border-radius: 25px;
+    padding: 10px 20px;
+    border: none;
+    width: 60%;
+    max-width: 500px;
+  }
+
+  .category-btns a {
+    border-radius: 25px;
+    padding: 8px 20px;
+    transition: 0.3s ease;
+  }
+
+  .category-btns a:hover {
+    transform: scale(1.1);
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .card img {
+    height: 220px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    object-fit: cover;
+  }
+
+  audio {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    color: #ffffff;
+  }
+</style>
+
+<div class="container mt-5 text-center">
+  <h2 style="font-weight: 900;">🎶 Welcome to <span style="color:#00e6e6; font-weight: 900;">TuneHub</span></h2>
+  <p class="text-light mb-4" style="font-weight: 700;">Find your favorite tracks based on your mood — Happy, Sad, or
+    Relax 🎧</p>
+
+  <!-- Search Bar -->
+  <form method="get" action="{% url 'search' %}" class="search-bar d-flex justify-content-center mb-4">
+    <input type="text" name="q" placeholder="Search for songs or artists..." value="{{ query|default:'' }}">
+    <button class="btn btn-info ms-2 rounded-pill px-4" style="font-weight: 900;">Search</button>
+  </form>
+
+  <!-- Category Buttons -->
+  <div class="category-btns mb-5">
+    <a href="?q={{ query }}&category=happy" class="btn btn-success me-2" style="font-weight: 900;">😊 Happy</a>
+    <a href="?q={{ query }}&category=sad" class="btn btn-danger me-2" style="font-weight: 900;">😢 Sad</a>
+    <a href="?q={{ query }}&category=relax" class="btn btn-primary" style="font-weight: 900;">😌 Relax</a>
+    <a href="{% url 'home_view' %}" class="btn btn-secondary">All Songs</a>
+  </div>
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+
+  <!-- Songs Grid -->
+  <div class="row justify-content-center">
+    {% for song in songs %}
+    <div class="col-md-4 col-lg-3 mb-4">
+      <div class="card text-center">
+        <img src="{{ song.song_image.url }}" alt="{{ song.title }}">
+        <div class="card-body">
+          <h5 class="card-title text-white">{{ song.title }}</h5>
+          <p class="text-light mb-2">{{ song.artist }}</p>
+          {% if user.is_authenticated %}
+          <audio controls>
+            <source src="{{ song.audio_file.url }}" type="audio/mpeg">
+          </audio>
+          {% else %}
+          <p class="text-warning">Login to listen to this song 🎧</p>
+          <a href="{% url 'login_view' %}" class="btn btn-primary">Login</a>
+          {% endif %}
+          <small class="text-muted d-block mt-2">🎵 Duration: {{ song.duration }}</small>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No songs found for your search.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<footer style="font-weight: 900;">© 2025 TuneHub | Feel the Music</footer>
+
+{% endblock %}
+
+
+
+<!-- <audio controls preload="metadata">
+            <source src="{{ song.audio_file.url }}" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio> -->

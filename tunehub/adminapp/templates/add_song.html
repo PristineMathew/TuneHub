@@ -1,0 +1,87 @@
+{% extends 'adminapp/base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-music-note-beamed"></i> Add New Song
+        </h2>
+
+        <a href="{% url 'dashboard_view' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <!-- Card Title -->
+            <h4 class="fw-semibold mb-4">
+                Song Details
+            </h4>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row g-3">
+
+                    <!-- Title -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Song Title</label>
+                        {{ form.title }}
+                    </div>
+
+                    <!-- Artist -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Artist</label>
+                        {{ form.artist }}
+                    </div>
+
+                    <!-- Category -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Category</label>
+                        {{ form.category }}
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Duration</label>
+                        {{ form.duration }}
+                    </div>
+
+                    <!-- Audio File -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Audio File</label>
+                        {{ form.audio_file }}
+                    </div>
+
+                    <!-- Image -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium">Song Image</label>
+                        {{ form.song_image }}
+                    </div>
+
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-primary px-4 py-2 shadow-sm">
+                        <i class="bi bi-check-circle"></i> Save Song
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
